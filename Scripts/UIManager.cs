@@ -29,12 +29,22 @@ public class UIManager : MonoBehaviour
     [Header("Health UI")]
     public RawImage[] healthHearts;
 
+    [Header("Stamina UI")]
+    public RawImage[] staminaHearts;
+
     [Header("Volume Sliders")]
     public Slider settingsVolumeSlider;
     public Slider pauseVolumeSlider;
 
-    [Header("Settings")]
-    public 
+    [Header("Settings Buttons")]
+    public Button settingsMusicToggleButton;
+    public Button settingsSfxToggleButton;
+    public Button pauseMusicToggleButton;
+    public Button pauseSfxToggleButton;
+
+    [Header("Icons")]
+    public Sprite onIcon;
+    public Sprite offIcon;
 
     private void Awake()
     {
@@ -50,6 +60,7 @@ public class UIManager : MonoBehaviour
     {
         menuCamera.Priority = 10;
         ShowMainMenu(); // Start with main menu visible
+        UpdateSettingsIcons();
     }
 
     private void Update()
@@ -124,6 +135,26 @@ public class UIManager : MonoBehaviour
             else
                 healthHearts[i].enabled = false;
         }
+    }
+
+    private void UpdateSettingsIcons()
+    {
+        settingsMusicToggleButton.image.sprite = musicEnabled ? onIcon : offIcon;
+        settingsSfxToggleButton.image.sprite = sfxEnabled ? onIcon : offIcon;
+        pauseMusicToggleButton.image.sprite = musicEnabled ? onIcon : offIcon;
+        pauseSfxToggleButton.image.sprite = sfxEnabled ? onIcon : offIcon;
+    }
+
+    public void toggleMusic()
+    {
+        musicEnabled = !musicEnabled;
+        UpdateSettingsIcons();
+    }
+
+    public void toggleSFX()
+    {
+        sfxEnabled = !sfxEnabled;
+        UpdateSettingsIcons();
     }
 
     public void ShowGameOver()

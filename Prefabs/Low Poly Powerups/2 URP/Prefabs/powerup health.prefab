@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 8543115677594198358}
   - component: {fileID: 7894741986467184770}
   - component: {fileID: 4350633920417722332}
+  - component: {fileID: -3556968074091344190}
   m_Layer: 0
   m_Name: powerup health
-  m_TagString: Untagged
+  m_TagString: Powerup
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -125,3 +126,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPowerup
   rotationSpeed: 90
+--- !u!114 &-3556968074091344190
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7894741986467184771}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31569ec298b51b54a836c74de1c0a873, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MapIcon
+  iconPrefab: {fileID: 6194033583469003516, guid: fe758448c8dd36b45b1fcd329caa102a, type: 3}
